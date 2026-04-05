@@ -28,11 +28,10 @@ private:
       "Received from Driver: linear.x=%.2f, linear.y=%.2f, yaw=%.2f",
       msg->linear.x, msg->linear.y, msg->angular.z);
 
-    pub_power_->publish(*msg);
-
     auto type_msg = std_msgs::msg::String();
     type_msg.data = "Driver";
     pub_move_type_->publish(type_msg);
+    pub_power_->publish(*msg);
   }
 
   void auto_callback(const geometry_msgs::msg::Twist::SharedPtr msg)
@@ -41,11 +40,10 @@ private:
       "Received from Autonomous: linear.x=%.2f, linear.y=%.2f, yaw=%.2f",
       msg->linear.x, msg->linear.y, msg->angular.z);
 
-    pub_power_->publish(*msg);
-
     auto type_msg = std_msgs::msg::String();
     type_msg.data = "Autonomous";
     pub_move_type_->publish(type_msg);
+    pub_power_->publish(*msg);
   }
 
   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr sub_drive_;
